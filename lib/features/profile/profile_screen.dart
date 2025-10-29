@@ -9,6 +9,7 @@ import 'package:tasky/core/widgets/custom_svg_picture.dart';
 import 'package:tasky/features/profile/user_details_screen.dart';
 import 'package:tasky/features/welcome/welcome_screen.dart';
 
+import '../../core/constants/storage_key.dart';
 import '../../core/services/preferences_manager.dart';
 import '../../main.dart';
 
@@ -33,7 +34,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void _loadData() async {
     setState(() {
       userImage = PreferencesManager().getString("user_image");
-      username = PreferencesManager().getString("username");
+      username = PreferencesManager().getString(StorageKey.username);
       motivationQuote = PreferencesManager().getString("motivation_quote") ?? "One task at a time. One step closer.";
     });
   }
@@ -156,7 +157,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ListTile(
             contentPadding: EdgeInsets.zero,
             onTap: () async {
-              PreferencesManager().remove("username");
+              PreferencesManager().remove(StorageKey.username);
               PreferencesManager().remove("motivation_quote");
               PreferencesManager().remove("tasks");
               Navigator.pushAndRemoveUntil(

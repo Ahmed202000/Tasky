@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:tasky/features/add_task/add_task_screen.dart';
 import 'package:tasky/models/task_model.dart';
 
+import '../../core/constants/storage_key.dart';
 import '../../core/services/preferences_manager.dart' show PreferencesManager;
 import '../../core/widgets/custom_svg_picture.dart';
 import 'components/sliver_task_list_widget.dart';
@@ -38,7 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void _loadUserName() async {
     setState(() {
       userImage = PreferencesManager().getString("user_image");
-      username = PreferencesManager().getString("username");
+      username = PreferencesManager().getString(StorageKey.username);
       motivationQuote =
           PreferencesManager().getString("motivation_quote") ??
           "One task at a time. One step closer.";

@@ -3,6 +3,7 @@ import 'package:tasky/core/services/preferences_manager.dart';
 import 'package:tasky/core/theme/light_theme.dart';
 
 
+import 'core/constants/storage_key.dart';
 import 'core/theme/dark_theme.dart';
 import 'core/theme/theme-controller.dart';
 import 'features/navigation/main_screen.dart';
@@ -15,7 +16,7 @@ void main() async {
   await PreferencesManager().init();
   ThemeController().init();
 
-  String? username = PreferencesManager().getString("username");
+  String? username = PreferencesManager().getString(StorageKey.username);
 
   // final pref = await SharedPreferences.getInstance();
   // String? username = pref.getString("username");

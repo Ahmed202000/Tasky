@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tasky/core/constants/storage_key.dart';
 import 'package:tasky/core/services/preferences_manager.dart';
 import 'package:tasky/features/home/home_screen.dart';
 import '../../core/widgets/custom_svg_picture.dart';
@@ -88,7 +89,7 @@ class WelcomeScreen extends StatelessWidget {
                       ),
                       onPressed: () async {
                         await PreferencesManager().setString(
-                          "username",
+                          StorageKey.username,
                           controller.value.text,
                         );
 

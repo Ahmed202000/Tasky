@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/constants/storage_key.dart';
 import '../../core/services/preferences_manager.dart';
 import '../../core/widgets/custom_text_form_field.dart';
 
@@ -30,8 +31,8 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
     final SharedPreferences pref = await SharedPreferences.getInstance();
     setState(() {
 
-      username = pref.getString("username");
-      taskUserNameController.text = pref.getString('username') ?? "";
+      username = pref.getString(StorageKey.username);
+      taskUserNameController.text = pref.getString(StorageKey.username) ?? "";
       taskMotivationQuoteController.text = pref.getString('motivation_quote') ?? "";
     });
   }
@@ -80,7 +81,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                   ),
                   onPressed: () async{
                     if (_key.currentState!.validate())  {
-                      await PreferencesManager().setString("username",taskUserNameController.value.text);
+                      await PreferencesManager().setString(StorageKey.username,taskUserNameController.value.text);
                       await PreferencesManager().setString("motivation_quote", taskMotivationQuoteController.value.text);
 
                       Navigator.pop(context,true);
